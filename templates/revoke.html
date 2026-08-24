@@ -1,0 +1,13 @@
+{{define "content"}}
+<h2>Revoke this authorization</h2>
+
+<p>
+  Revoking prevents this app from refreshing its access. The current access
+  token may continue working until it expires. Connect again to grant new access.
+</p>
+
+<form method="post" action="/revoke" class="inline">
+  <button type="submit" class="danger">Revoke</button>
+</form>
+<a class="button" href="/console">Cancel</a>
+{{end}}

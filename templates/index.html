@@ -1,0 +1,29 @@
+{{define "content"}}
+<h2>Connect an application</h2>
+
+<p>
+  Paste the credentials of an application registered in VerticalResponse. It has
+  to be a <strong>Delegated app</strong>, and its registered Redirect URI has to
+  match the one shown above exactly.
+</p>
+
+<form method="post" action="/connect">
+  <label for="client_id">client_id</label>
+  <input id="client_id" name="client_id" value="{{.ClientID}}" autocomplete="off" spellcheck="false" required>
+
+  <label for="client_secret">client_secret</label>
+  <input id="client_secret" name="client_secret" type="password" autocomplete="off" required>
+  <p class="hint">
+    Held in memory for this browser session and nowhere else. It is never
+    written to disk and never put in the cookie.
+  </p>
+
+  <button type="submit">Connect</button>
+</form>
+
+<p>Approve access in VerticalResponse, then try the API requests.</p>
+
+<h3>Check API availability</h3>
+
+{{template "card" .Card}}
+{{end}}
